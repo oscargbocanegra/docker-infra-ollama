@@ -1,0 +1,97 @@
+# Ollama Docker Infrastructure - Git Ignore
+# Created: October 30, 2025
+# 
+# STRATEGY:
+# - Infrastructure files (docker configs, scripts) → VERSIONED
+# - User data (webui_data, models, logs) → NOT VERSIONED (in dockerVolumes)
+
+# ==============================================================================
+# USER DATA (Persistent in dockerVolumes/ollama/)
+# ==============================================================================
+
+# WebUI user data
+webui_data/
+
+# Logs
+logs/
+nginx_logs/
+*.log
+
+# Models (managed by native Ollama)
+models/
+
+# Data folders
+data/
+
+# SSL certificates (should be generated, not versioned)
+ssl/
+*.pem
+*.key
+*.crt
+
+# Native Ollama config
+native/
+
+# ==============================================================================
+# DOCKER & SYSTEM
+# ==============================================================================
+
+# Docker volumes
+volumes/
+
+# Environment files with secrets
+.env
+.env.local
+.env.*.local
+
+# ==============================================================================
+# OS & EDITORS
+# ==============================================================================
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# JetBrains
+.idea/
+*.iml
+
+# ==============================================================================
+# TEMPORARY & CACHE
+# ==============================================================================
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Cache
+__pycache__/
+*.pyc
+.cache/
+
+# ==============================================================================
+# END OF FILE
+# ==============================================================================
